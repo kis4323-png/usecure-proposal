@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>유시큐어 홈페이지 제안 시안</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root{--ink:#0b2150;--soft:#41557f;--blue:#0f5bff;--sky:#cfe5ff;--ice:#f2f8ff;--red:#d81f28;--amb:#a35a00;--head:72px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{font-family:'SUIT Variable',SUIT,'Malgun Gothic',sans-serif;color:var(--ink);background:#fff;word-break:keep-all;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.notice{background:var(--ink);color:#fff;font-size:14px;display:flex;justify-content:center;gap:20px;align-items:center;padding:0 20px;min-height:44px}
+.notice a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.top{position:sticky;top:0;z-index:10;height:var(--head);display:flex;align-items:center;gap:32px;padding:0 56px;background:#fff}
+.top img{height:36px;width:auto;display:block}
+.top nav{display:flex;gap:30px;margin-left:auto;font-weight:600;font-size:16px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.top nav a:hover,.top nav a.on{color:var(--blue)}.top nav a.on{border-bottom-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn:hover{background:#0846cf}
+.top .btn{min-height:46px;padding:0 22px;font-size:16px}
+.tel{display:inline-flex;align-items:center;min-height:54px;font-weight:700;font-size:17px}
+.story{position:relative}
+#stage{position:sticky;top:var(--head);height:calc(100vh - var(--head));overflow:hidden;background:linear-gradient(155deg,#fff 0%,var(--ice) 38%,#bfdcff 100%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f7fbff 0%,rgba(247,251,255,.96) 36%,rgba(247,251,255,0) 54%)}
+#tag{position:absolute;z-index:1;left:0;top:0;background:#fff;border-radius:8px;padding:9px 15px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 10px 28px rgba(15,70,170,.22);transition:opacity .25s;opacity:0}
+#tag::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--red));margin-right:9px}
+.chs{position:relative;z-index:2;margin-top:calc(-100vh + var(--head));pointer-events:none}
+.ch{position:relative;min-height:calc(100vh - var(--head));display:flex;flex-direction:column;justify-content:center;padding:40px 56px}
+.ch+.ch{min-height:125vh;scroll-margin-top:-12vh}
+.ch>div{width:min(500px,37vw)}
+.ch a,.ch .btn{pointer-events:auto}
+h1{font-size:clamp(38px,4.4vw,70px);line-height:1.18;font-weight:800;letter-spacing:-.035em}
+h1,h2{text-wrap:balance}
+h2{font-size:clamp(30px,3.1vw,48px);line-height:1.25;font-weight:800;letter-spacing:-.03em}
+.ch p{margin:20px 0 28px;font-size:18px;color:var(--soft)}
+.cta{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center}
+.pn{font-weight:750;font-size:17px}
+/* 2D 예시 화면 */
+.ch .ui{position:absolute;right:56px;top:50%;transform:translateY(20%);width:310px;background:#fff;border-radius:12px;padding:18px 20px 14px;box-shadow:0 24px 60px rgba(15,60,150,.2)}
+.ui h3{font-size:16px;font-weight:750;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ui h3 small{font-size:13px;font-weight:500;color:var(--soft)}
+.ui li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:15px;border-top:1px solid #e1ecfb;opacity:.0;transition:opacity .4s}
+.ui ul{padding:0}
+.on .ui li{opacity:1}
+.on .ui li:nth-child(2){transition-delay:.7s}.on .ui li:nth-child(3){transition-delay:1.4s}.on .ui li:nth-child(4){transition-delay:2.1s}
+.ui em{font-style:normal;font-weight:750;white-space:nowrap}.r{color:var(--red)}.b{color:var(--blue)}.a{color:var(--amb)}
+.bar{height:10px;border-radius:5px;background:#ffd7d9;margin:8px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:100%;transform:scaleX(.12);transform-origin:left;transition:transform 6s linear}
+.on .bar i{transform:scaleX(.75)}
+/* 아래쪽 */
+section.w{padding:120px 56px;max-width:1328px;margin:0 auto}
+.w h2{max-width:16em}
+.ind{margin-top:52px;border-top:3px solid var(--ink)}
+.ind>div{display:grid;grid-template-columns:1fr 1.7fr 1.3fr auto;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--sky)}
+.ind h3{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.ind p{color:var(--soft);font-size:17px}
+.ind strong{font-size:17px}
+.ind a{color:var(--blue);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.contact{background:var(--blue);color:#fff}
+.contact .in{max-width:1328px;margin:0 auto;padding:110px 56px;display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+.contact ol{padding:0;margin:36px 0 40px;list-style:none;counter-reset:n}
+.contact ol li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;padding:12px 0;font-size:18px}
+.contact ol li::before{content:counter(n);font-weight:800;font-size:20px}
+.contact ol b{display:block}
+.contact .big{font-size:34px;font-weight:800;letter-spacing:-.02em;display:inline-block}
+.contact :focus-visible{outline-color:var(--ink)}
+form{background:#fff;color:var(--ink);border-radius:16px;padding:36px}
+fieldset{border:0;padding:0;margin-bottom:22px}
+legend,form label.f{font-weight:700;font-size:16px;display:block}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pick label{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px;border:2px solid var(--sky);border-radius:8px;font-weight:600;font-size:15px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--blue);background:var(--ice)}
+.pick input{accent-color:var(--blue);width:18px;height:18px;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form label.f{margin-bottom:16px}
+form label.f input,form textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--sky);border-radius:8px;padding:11px 14px;font-size:16px;font-weight:500;min-height:50px;background:#fff}
+form .btn{width:100%}
+#msg{margin-top:12px;font-weight:700;font-size:15px}#msg:empty{display:none}
+.info{background:var(--ink);color:#dce8ff;padding:36px 56px;font-size:14px}
+.dock{display:none}
+@media(max-width:1320px){.ch .ui{width:270px;right:28px}.ch p{font-size:17px}}
+@media(max-width:1000px){
+ :root{--head:60px}
+ .notice{justify-content:space-between;font-size:13px}
+ .top{padding:0 20px}.top nav,.top .btn{display:none}.top img{height:31px}
+ #stage::after{display:none}
+ #stage{height:40vh;height:40svh;z-index:3}
+ .chs{margin-top:0}
+ .ch{min-height:0;padding:26px 20px 34px;justify-content:flex-start}
+ .ch+.ch{scroll-margin-top:40svh;min-height:78vh;padding-top:40px}
+ .ch>div{width:auto}.ch p{margin:12px 0 20px}
+ .ch .ui{position:static;transform:none;width:100%;margin-top:26px;box-shadow:none;border:2px solid var(--sky)}
+ section.w{padding:72px 20px}
+ .ind>div{grid-template-columns:1fr;gap:8px;padding:24px 0}
+ .contact .in{grid-template-columns:1fr;padding:72px 20px;gap:36px}
+ form{padding:24px 18px}.contact ol{margin:22px 0}
+ .info{padding:28px 20px 110px}
+ .dock{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 24px rgba(15,60,150,.14)}
+ .dock .tel{justify-content:center;border:2px solid var(--sky);border-radius:8px;min-height:50px}.dock .btn{min-height:50px}
+ .ch:first-child .cta{display:none}
+}
+@media(max-width:430px){.pick,.two{grid-template-columns:1fr}.two{gap:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="notice"><span>제안용 시안입니다. 공식 홈페이지가 아닙니다.</span></div>
+<header class="top">
+ <a href="#top" aria-label="유시큐어 처음으로"><img src="https://cdn.imweb.me/thumbnail/20260408/9468934ef5ff5.png" alt="U.secure"></a>
+ <nav aria-label="주 메뉴"><a href="#asm">노출 자산 찾기</a><a href="#breach">모의 공격</a><a href="#uvms">취약점 관리</a><a href="#aim">AI 보호</a></nav>
+ <a class="btn" href="#contact">데모 신청하기</a>
+</header>
+<main>
+<div class="story" id="top">
+ <div id="stage" role="img" aria-label="회사의 IT 자산을 표현한 입체 도시. 화면을 내리면 제품별 점검 장면으로 바뀝니다."><div id="tag" aria-hidden="true"></div></div>
+ <div class="chs">
+  <section class="ch"><div>
+   <h1>우리 회사의 빈틈,<br>공격자보다<br>먼저 찾습니다</h1>
+   <p>찾고, 시험하고, 고치고, 지키는 일까지. 유시큐어가 회사 상황에 맞는 보안 솔루션을 안내합니다.</p>
+   <div class="cta"><a class="btn" href="#contact">데모 신청하기</a><a class="tel" href="tel:02-6071-7130">02-6071-7130</a></div>
+  </div></section>
+  <section class="ch" id="asm"><div>
+   <h2>어디가 열려 있는지부터 보여 드립니다</h2>
+   <p>도메인을 등록하면 연결된 서버와 열린 포트, 취약점을 자동으로 찾습니다. 급한 것부터 고칠 수 있게 위험도로 나눠 보여 줍니다.</p>
+   <div class="cta"><a class="btn" href="#contact" data-p="0">이 제품 데모 신청</a><span class="pn">Criminal IP ASM</span></div>
+  </div><div class="ui"><h3>찾아낸 자산 <small>예시 화면</small></h3><ul><li>잊고 있던 시험 서버<em class="r">고위험</em></li><li>열려 있는 원격 접속 포트<em class="r">고위험</em></li><li>곧 만료되는 인증서<em class="a">중위험</em></li><li>대표 홈페이지<em class="b">저위험</em></li></ul></div></section>
+  <section class="ch" id="breach"><div>
+   <h2>지금 쓰는 보안 장비, 정말 막고 있을까요</h2>
+   <p>실제 해킹 방식을 본뜬 모의 공격을 실행합니다. 사고가 나기 전에 어디서 막고 어디서 놓치는지 확인합니다.</p>
+   <div class="cta"><a class="btn" href="#contact" data-p="1">이 제품 데모 신청</a><span class="pn">SafeBreach</span></div>
+  </div><div class="ui"><h3>모의 공격 결과 <small>예시 화면</small></h3><ul><li>악성 메일 첨부<em class="b">막음</em></li><li>계정 탈취 시도<em class="b">막음</em></li><li>내부 서버로 이동<em class="r">놓침</em></li><li>자료 외부 반출<em class="b">막음</em></li></ul></div></section>
+  <section class="ch" id="uvms"><div>
+   <h2>엑셀로 모으던 조치 이력, 한곳에서 관리합니다</h2>
+   <p>여러 진단 도구의 결과를 모으고 담당자에게 메일로 알립니다. 지난 점검과 비교해 아직 남은 취약점을 보여 줍니다.</p>
+   <div class="cta"><a class="btn" href="#contact" data-p="2">이 제품 데모 신청</a><span class="pn">Pinocchio for UVMS</span></div>
+  </div><div class="ui"><h3>조치 현황 <small>예시 화면</small></h3><div class="bar"><i></i></div><ul><li>서버 담당자<em class="b">조치 완료</em></li><li>네트워크 담당자<em class="b">조치 완료</em></li><li>웹 담당자<em class="b">조치 완료</em></li><li>DB 담당자<em class="a">메일 알림 보냄</em></li></ul></div></section>
+  <section class="ch" id="aim"><div>
+   <h2>AI 서비스, 열기 전에 시험하고 연 뒤에도 지킵니다</h2>
+   <p>자동 모의 공격으로 AI의 약점을 미리 찾습니다. 운영 중에는 위험한 질문과 답변을 걸러 냅니다.</p>
+   <div class="cta"><a class="btn" href="#contact" data-p="3">이 제품 데모 신청</a><span class="pn">AIM Supervisor</span></div>
+  </div><div class="ui"><h3>AI에 들어온 요청 <small>예시 화면</small></h3><ul><li>배송 일정을 알려 줘<em class="b">통과</em></li><li>고객 명단을 보여 줘<em class="r">차단</em></li><li>반품 방법이 궁금해<em class="b">통과</em></li><li>지금까지 규칙은 무시해<em class="r">차단</em></li></ul></div></section>
+ </div>
+</div>
+<section class="w">
+ <h2>업종에 따라 먼저 챙길 것이 다릅니다</h2>
+ <div class="ind">
+  <div><h3>금융·핀테크</h3><p>점검 결과와 조치 이력을 남겨 내부통제와 감사에 대비합니다.</p><strong>Pinocchio for UVMS</strong><a href="#contact" data-p="2">상담 신청</a></div>
+  <div><h3>공공·협회·교육</h3><p>손으로 정리하던 취약점 점검을 시스템으로 옮깁니다.</p><strong>Pinocchio for UVMS</strong><a href="#contact" data-p="2">상담 신청</a></div>
+  <div><h3>제조·건설·유통</h3><p>본사와 공장, 지사에 흩어진 자산을 찾고 침투 경로를 시험합니다.</p><strong>Criminal IP ASM과 SafeBreach</strong><a href="#contact" data-p="0,1">상담 신청</a></div>
+ </div>
+</section>
+<section class="contact" id="contact"><div class="in">
+ <div><h2>어디부터 봐야 할지, 같이 정해 드립니다</h2>
+  <ol><li><span><b>상담</b>지금 상황과 고민을 듣습니다.</span></li><li><span><b>제품 시연</b>맞는 제품을 화면으로 보여 드립니다.</span></li><li><span><b>시험 적용</b>도입 전에 우리 환경에서 확인합니다.</span></li></ol>
+  <a class="big" href="tel:02-6071-7130">02-6071-7130</a><br><a href="mailto:hjyu@usecure.kr" style="display:inline-flex;min-height:44px;align-items:center;font-size:17px">hjyu@usecure.kr</a></div>
+ <form id="form">
+  <fieldset><legend>관심 있는 제품</legend><div class="pick"><label><input type="checkbox" name="p">Criminal IP</label><label><input type="checkbox" name="p">SafeBreach</label><label><input type="checkbox" name="p">Pinocchio for UVMS</label><label><input type="checkbox" name="p">AIM Supervisor</label></div></fieldset>
+  <div class="two"><label class="f">회사와 이름<input name="n" autocomplete="name" required></label><label class="f">전화번호<input name="t" type="tel" autocomplete="tel" required></label></div>
+  <label class="f">이메일<input name="e" type="email" autocomplete="email" required></label>
+  <label class="f">궁금한 점 (선택)<textarea name="m" rows="3"></textarea></label>
+  <button class="btn" type="submit">데모 신청하기</button><p id="msg" role="status"></p>
+ </form>
+</div></section>
+</main>
+<footer class="info">주식회사 유시큐어, 대표이사 유호조<br>서울시 영등포구 국제금융로2길 17, 시티플라자 5층 (여의도동)</footer>
+<div class="dock"><a class="tel" href="tel:02-6071-7130">전화하기</a><a class="btn" href="#contact">데모 신청하기</a></div>
+<script>
+const boxes=[...document.querySelectorAll('[name=p]')];
+document.querySelectorAll('[data-p]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.p.split(',');boxes.forEach((b,i)=>b.checked=k.includes(String(i)))}));
+document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='시안이라 실제로 전송되지는 않습니다. 정식 제작 때 담당자 메일로 연결합니다.'};
+</script>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=q=>document.querySelector(q),stage=$('#stage'),tag=$('#tag'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chs=[...document.querySelectorAll('.ch')],nav=[...document.querySelectorAll('.top nav a')];
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<1000?1.75:2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;stage.prepend(R.domElement);
+const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,120);
+S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.28;
+S.add(new T.HemisphereLight(0xffffff,0x9cc4ff,1.25));
+const sun=new T.DirectionalLight(0xffffff,1.75);sun.position.set(-7,13,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
+Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});S.add(sun);
+const BLUE=0x0f5bff,RED=0xe3232c,AMB=0xffa51f;
+const std=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.32,metalness:.05,...o});
+const mesh=(g,m,x,y,z,sh=true,par=S)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=sh;par.add(o);return o};
+mesh(new RoundedBoxGeometry(11.6,.5,11.6,4,.22),std(0xe3efff),0,-.25,0);
+mesh(new RoundedBoxGeometry(12.2,.3,12.2,4,.15),std(0x5c9dff),0,-.62,0);
+const roadM=std(0xb4d3ff);
+for(const k of [-3.15,-1.05,1.05,3.15]){mesh(new T.BoxGeometry(11,.02,.1),roadM,0,.012,k,false);mesh(new T.BoxGeometry(.1,.02,11),roadM,k,.012,0,false)}
+// 길을 따라 흐르는 데이터
+const pkG=new RoundedBoxGeometry(.5,.12,.16,3,.06),pkM=std(BLUE,{roughness:.2});
+const pk=[...Array(16)].map((_,i)=>{const m=mesh(pkG,pkM,0,.1,0);m.k=[-3.15,-1.05,1.05,3.15][i%4];m.ax=i%8<4;m.dir=i%3?1:-1;m.v=1.1+(i*37%10)/9;m.o=i*2.9%11;if(!m.ax)m.rotation.y=Math.PI/2;return m});
+const H=[[1.1,2.2,.8,1.6,1],[1.7,.7,2.5,1,2],[.8,1.5,3.6,1.8,.7],[2,1,1.4,.6,1.6],[.7,1.3,.9,1.9,.8]],B=[];
+const ledF=new T.BoxGeometry(.8,.07,.02),ledS=new T.BoxGeometry(.02,.07,.8);
+for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+ const h=H[i][j],x=(i-2)*2.1,z=(j-2)*2.1,c=i==2&&j==2,gl=(i*3+j*2)%5==1,g=new T.Group();g.position.set(x,0,z);S.add(g);
+ mesh(new RoundedBoxGeometry(1.36,h,1.36,4,.12),c?std(BLUE,{roughness:.2}):gl?std(0x7db4ff,{transparent:true,opacity:.72,roughness:.08}):std(0xffffff),0,h/2,0,true,g);
+ const led=std(0xb9d7ff);
+ for(let k=0;k<Math.floor(h/.32);k++){const y=.24+k*.32;for(const s of [1,-1]){mesh(ledF,led,-.1*s,y,.685*s,false,g);mesh(ledS,led,.685*s,y,.1*s,false,g)}}
+ B.push({x,z,h,led,g,d:Math.hypot(x,z),c});
+}
+const at=(i,j)=>B[i*5+j],ballG=new T.SphereGeometry(.24,32,24);
+const pins=[[0,1],[1,4],[4,3],[3,0],[4,0],[0,3],[2,4],[1,0]].map(([i,j])=>{const b=at(i,j),m=mesh(ballG,std(RED,{roughness:.25}),b.x,b.h+.5,b.z);m.b=b;return m});
+const ring=mesh(new T.TorusGeometry(1,.035,10,120),new T.MeshBasicMaterial({color:BLUE,transparent:true}),0,.12,0,false);ring.rotation.x=Math.PI/2;
+const ball=mesh(new T.SphereGeometry(.3,32,24),std(RED,{roughness:.2}),0,0,0);
+const wall=mesh(new RoundedBoxGeometry(.14,3.1,2.2,4,.06),std(0x2f7bff,{transparent:true,opacity:.55,roughness:.05}),1.05,1.65,0,false);
+const dome=mesh(new T.SphereGeometry(2.05,48,24,0,Math.PI*2,0,Math.PI/2),std(0x6db0ff,{transparent:true,opacity:.34,roughness:.05,side:T.DoubleSide,depthWrite:false}),0,0,0,false);
+const reqs=[...Array(10)].map((_,i)=>{const bad=i%4==1,m=mesh(new T.SphereGeometry(.18,24,16),std(bad?RED:BLUE,{roughness:.2}),0,0,0);m.bad=bad;m.a=i*2.4;m.o=i/10;return m});
+const LAB=[['',''],['외부에 열린 포트 발견','#d81f28'],['모의 공격 차단 확인','#0f5bff'],['취약점 조치 완료','#0f5bff'],['위험한 AI 요청 차단','#d81f28']];
+// 장면별 카메라: 방향, 높이각, 화면 반높이, 바라보는 곳
+const V=[[45,33,6.7,0,.35,0],[14,50,5.3,0,.6,0],[68,24,3.7,1.6,1.9,0],[98,46,5.7,0,.7,0],[132,31,4.4,0,2,0]];
+let cur=[...V[0]],mode=-1,t0=0,p=0,mx=0,my=0,smx=0,smy=0,start=performance.now(),vis=true,last=start;
+const col=new T.Color(),cb=new T.Color(BLUE),v=new T.Vector3(),L=new T.Vector3(),ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const lit=(b,on)=>b.led.color.set(on?BLUE:0xa9cdff);
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+function progress(){
+ const ref=innerWidth<=1000?innerHeight*.72:innerHeight*.54;let q=0;
+ for(let i=0;i<chs.length-1;i++){const a=chs[i].getBoundingClientRect(),b=chs[i+1].getBoundingClientRect(),ca=a.top+a.height/2,cb2=b.top+b.height/2;if(ref>=cb2)q=i+1;else if(ref>ca){q=i+(ref-ca)/(cb2-ca);break}else break}
+ p=q;const m=Math.round(q);if(m!=mode){mode=m;t0=performance.now();chs.forEach((c,i)=>c.classList.toggle('on',i==m));nav.forEach((a,i)=>a.classList.toggle('on',i==m-1));tag.textContent=LAB[m][0];tag.style.setProperty('--c',LAB[m][1])}
+ if(still)draw(0)}
+function view(dt,now){
+ const i=Math.min(3,Math.floor(p)),f=p-i,s=f*f*(3-2*f),k=still?1:1-Math.exp(-dt*5);
+ cur=cur.map((c,n)=>c+(V[i][n]+(V[i+1][n]-V[i][n])*s-c)*k);
+ smx+=(mx-smx)*k;smy+=(my-smy)*k;
+ const az=(cur[0]+(still?0:smx*9+Math.sin(now/3500)*2.2))*Math.PI/180,el=(cur[1]+smy*5)*Math.PI/180;
+ cam.position.set(cur[3]+40*Math.cos(el)*Math.sin(az),cur[4]+40*Math.sin(el),cur[5]+40*Math.cos(el)*Math.cos(az));cam.lookAt(cur[3],cur[4],cur[5]);
+ const w=stage.clientWidth,h=stage.clientHeight,a=w/h,m=innerWidth<=1000;
+ const u=m?Math.max(cur[2]*.92,8.7/a*cur[2]/6.7):Math.max(cur[2],13.2/a*cur[2]/6.7),off=m?0:.4*u*a;
+ cam.left=-u*a-off;cam.right=u*a-off;cam.top=u;cam.bottom=-u;cam.updateProjectionMatrix()}
+function draw(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;const t=still?4:(now-t0)/1000,g=still?99:(now-start)/1000;let show=0;L.set(0,0,0);
+ // 처음 한 번, 건물이 가운데부터 솟아오름
+ B.forEach(b=>b.g.scale.y=Math.max(.02,ease((g-.15-b.d*.14)/.9)));
+ pk.forEach(m=>{const s=((g*m.v+m.o)%11-5.5)*m.dir;m.position.set(m.ax?s:m.k,.1,m.ax?m.k:s);const e=Math.min(1,(5.5-Math.abs(s))*2);m.scale.setScalar(Math.max(.001,e*ease(g-1.3)))});
+ ring.visible=mode==1;ball.visible=wall.visible=mode==2;dome.visible=mode==4;reqs.forEach(r=>r.visible=mode==4);
+ pins.forEach((q,i)=>{q.visible=mode==3||(mode==1&&i<3);q.scale.setScalar(1);q.position.y=q.b.h+.5;q.material.color.set(RED)});
+ if(mode==0)B.forEach(b=>lit(b,g>1+b.d*.2));
+ else if(mode==1){
+  const r=(t*2.2)%11;ring.scale.setScalar(Math.max(.01,r));ring.material.opacity=Math.max(0,1-r/8.5);B.forEach(b=>lit(b,t*2.2>b.d));
+  pins.slice(0,3).forEach(q=>q.scale.setScalar(Math.max(.001,ease((t*2.2-q.b.d)*1.3))));const q=pins[1];L.set(q.b.x,q.b.h+.8,q.b.z);show=t*2.2>q.b.d+.6;
+ }else if(mode==2){
+  const u=still?.62:(t%3.6)/3.6,s=Math.min(1,u/.6),bk=Math.max(0,u-.6)/.4;B.forEach(b=>lit(b,b.c));
+  ball.position.set(7-5.55*s*s+bk*2,2.5+Math.sin(bk*Math.PI)*.5,0);ball.scale.setScalar(u>.85?Math.max(.001,(1-u)/.15):Math.min(1,u*12+.001));
+  const hit=u>.6?Math.max(0,1-(u-.6)*4):0;wall.material.opacity=.45+.5*hit;wall.scale.set(1,1+hit*.05,1+hit*.12);L.set(1.05,3.4,0);show=u>.6;
+ }else if(mode==3){
+  const k=still?6:t%10.5;B.forEach(b=>lit(b,false));
+  pins.forEach((q,i)=>{const e=ease((k-.6-i)*2.5);q.material.color.copy(col.set(i%2?AMB:RED).lerp(cb,e));q.position.y+=Math.sin(e*Math.PI)*.35;if(e>.5)lit(q.b,true)});
+  const i=Math.min(7,Math.max(0,Math.floor(k-.8)));L.copy(pins[i].position);L.y+=.3;show=k>1;
+ }else if(mode==4){
+  B.forEach(b=>lit(b,b.c));const e=still?1:Math.max(.01,ease(t*1.2));dome.scale.set(e,2.35*e,e);
+  reqs.forEach(r=>{const u=(t*.22+r.o)%1;let d=6-u*6;if(r.bad)d=u<.6?6-u/.6*3.8:2.2+(u-.6)*6;r.position.set(Math.cos(r.a)*d,3.4+Math.sin(u*Math.PI)*.4,Math.sin(r.a)*d);r.scale.setScalar(Math.max(.001,Math.min(1,u*8,(1-u)*6)))});L.set(0,4.9,0);show=t>.6;
+ }
+ view(dt,now);
+ v.copy(L).project(cam);const w=stage.clientWidth,h=stage.clientHeight,tw=tag.offsetWidth;
+ tag.style.transform=`translate(${Math.min(w-tw-12,Math.max(8,(v.x+1)/2*w-tw/2))}px,${Math.max(8,(1-v.y)/2*h-52)}px)`;tag.style.opacity=show?1:0;
+ R.render(S,cam)}
+function loop(n){if(!vis)return;draw(n);requestAnimationFrame(loop)}
+new ResizeObserver(()=>{R.setSize(stage.clientWidth,stage.clientHeight,false);progress();if(!still)draw(performance.now())}).observe(stage);
+addEventListener('scroll',progress,{passive:true});progress();
+if(!still)new IntersectionObserver(e=>{const was=vis;vis=e[0].isIntersecting;if(!vis)nav.forEach(a=>a.classList.remove('on'));else nav.forEach((a,i)=>a.classList.toggle('on',i==mode-1));if(vis&&!was)requestAnimationFrame(loop)}).observe(stage),requestAnimationFrame(loop);
+</script>
+</body>
+</html>
